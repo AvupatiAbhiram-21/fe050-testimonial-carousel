@@ -1,9 +1,5 @@
 import { Testimonial } from '../types/testimonial';
 
-/**
- * Dataset 1 (Primary): NovaCloud Workspace — Fictional B2B SaaS Client
- * All names, organizations, and quotes are 100% synthetic.
- */
 export const NOVACLOUD_TESTIMONIALS: Testimonial[] = [
   {
     id: 'nc-1',
@@ -62,10 +58,6 @@ export const NOVACLOUD_TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-/**
- * Dataset 2 (Reuse Verification): Verdant Roasters — Fictional Specialty Coffee Subscription
- * Demonstrates that the exact same TestimonialCarousel component adapts cleanly to a second dataset.
- */
 export const VERDANT_TESTIMONIALS: Testimonial[] = [
   {
     id: 'vr-1',
@@ -113,6 +105,29 @@ export const VERDANT_TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-/**
- * Edge-Case Dataset: Mix of malformed entries and valid testimonials
- * Demonstrates graceful input sanitization with zero runtime/conso
+export const MIXED_INVALID_TESTIMONIALS: unknown[] = [
+  null,
+  undefined,
+  { id: 'bad-1', quote: '   ', author: 'Missing Quote' },
+  { id: 'bad-2', quote: 'Missing author field', author: '' },
+  {
+    id: 'sanitized-1',
+    quote:
+      'Even when upstream API payloads contain malformed records, the carousel filters invalid entries and renders cleanly without console errors.',
+    author: 'Meera Krishnan',
+    role: 'QA Automation Lead',
+    company: 'Aegis Cloud',
+    rating: 99,
+    date: 'Dec 2026',
+  },
+  {
+    id: 'sanitized-2',
+    quote:
+      'Defensive prop validation ensures out-of-range ratings, missing initials, and null records never crash the user interface.',
+    author: 'Liam Gallagher',
+    role: 'Frontend Architect',
+    company: 'Harbor Digital',
+    rating: -2,
+    date: 'Nov 2026',
+  },
+];

@@ -31,14 +31,15 @@ describe('TestimonialCarousel (FE-050)', () => {
 
   it('supports wrap-around looping when loop=true and disables edge buttons when loop=false', async () => {
     const user = userEvent.setup();
-    const { rerender } = render(
+    const { unmount } = render(
       <TestimonialCarousel items={NOVACLOUD_TESTIMONIALS} loop={true} />
     );
 
     await user.click(screen.getByRole('button', { name: /previous testimonial/i }));
     expect(screen.getByText(/Elena Rostova/i)).toBeInTheDocument();
 
-    rerender(
+    unmount();
+    render(
       <TestimonialCarousel
         items={NOVACLOUD_TESTIMONIALS}
         initialIndex={0}
